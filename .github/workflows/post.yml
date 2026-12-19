@@ -1,0 +1,15 @@
+name: Namoz vaqtlari
+on:
+  schedule:
+    - cron: "0 20 * * *"   # Toshkent vaqti bilan har kuni 01:00
+  workflow_dispatch:
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python bot.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
